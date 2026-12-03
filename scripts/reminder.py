@@ -172,6 +172,8 @@ def main():
 
 
 if __name__ == '__main__':
+    # 钩子输入是 UTF-8；中文 Windows 默认按 GBK 读，会把中文路径读乱、把 JSON 读坏。
+    sys.stdin.reconfigure(encoding='utf-8')
     sys.stdout.reconfigure(encoding='utf-8')
     sys.stderr.reconfigure(encoding='utf-8')
     main()

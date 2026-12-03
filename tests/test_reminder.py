@@ -24,14 +24,16 @@ class ReminderTests(unittest.TestCase):
         self.prompt = self.root / 'skill/references/runtime/reminder.md'
         self.prompt.parent.mkdir(parents=True)
         self.prompt.write_text('测试提醒：执行已授权的修订。', encoding='utf-8')
-        self.cwd = self.root / 'paper'
+        # 真实条件：论文目录常是中文，钩子按 UTF-8 发原文，环境里没有 PYTHONIOENCODING。
+        self.cwd = self.root / '论文'
         self.cwd.mkdir()
-        self.env = dict(os.environ, TMP=str(self.root), TEMP=str(self.root), PYTHONIOENCODING='utf-8')
+        self.env = {k: v for k, v in os.environ.items() if k != 'PYTHONIOENCODING'}
+        self.env.update(TMP=str(self.root), TEMP=str(self.root))
         self.payload = {'session_id': 'session-a', 'cwd': str(self.cwd), 'hook_event_name': 'PostToolBatch'}
 
     def run_script(self, args=(), payload=None, raw=None):
         result = subprocess.run([sys.executable, str(self.script), *args],
-                                input=raw if raw is not None else json.dumps(payload or self.payload),
+                                input=raw if raw is not None else json.dumps(payload or self.payload, ensure_ascii=False),
                                 capture_output=True, text=True, encoding='utf-8', env=self.env)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result
