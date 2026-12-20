@@ -76,9 +76,7 @@ Use the existing affected-scope reader regression and strength check (R17/S39/S5
 
 The three judgments in 2.2 pass a change that is true, readable and "more accurate". They do not ask what the reader newly believes or newly doubts after the change, or whether the sentence states the main line or reconciles records. D03 asks these questions before the rest of D01. D03 decides whether text enters the paper; the analysis of received opinions in section 6 continues as before.
 
-The failure behind D03: during a full audit, the executor compared a list in the supplementary material with a sample that the body describes. Part of the sample was not on the list. The discrepancy changed no conclusion of the paper, but the executor treated it as a defect of the paper. The executor asked the author about it several times. Each time the author explained where the sample came from, and each time the executor withdrew only that one question; it did not read the answer as a decision that this kind of material stays out of the paper. The author then allowed a one-sentence change. The executor read this as authorization to add content: it added a sentence that divided the sample by origin, and it rewrote a nearby statement as a more "precise" proportion. The proposer, the independent second review and the post-edit check all passed the change. In the next comparative blind review, every reviewer used the new sentence to question the sampling. The original text did not have this weakness. Afterwards the executor proposed one more clause and asked the author who had done an independent check. Separately, the author confirmed that some counts in the data were wrong. The correct response was to correct the data and the corresponding numbers in the paper, with no sentence that explains the correction.
-
-Root cause: the executor optimized for "the records and the body agree item by item, and nobody can find a mismatch". That is a verifier's target. The paper's target is that the reader sees the main line and the contribution. A mismatch between the body and an author-side record, data file or process is not by itself a defect of the paper. A reviewer's question about who checked, how items were selected, or whether a number can be recomputed is not a request for one more sentence.
+Check discrepancies against primary evidence. Correct errors that affect the manuscript and honor required disclosures. Keep internal reconciliation in project records unless readers need it to interpret the work. Apply author decisions only within their documented scope.
 
 ## 3. Independence comes from different verification paths, not from more rounds
 
@@ -99,12 +97,7 @@ Root cause: the executor optimized for "the records and the body agree item by i
   project uses git, `git log <accepted commit>..HEAD` can locate intervening changes.
   Otherwise use the saved version and full diff. Unverified later changes must not
   inherit acceptance from an older version.
-  **Readability rewrites are the most dangerous**: they systematically change sentence
-  structure (grouping markers, repeated subordinating conjunctions, term-name
-  anaphora), and those are precisely what carries the logical relations. One measured
-  "improve readability" full-text rewrite introduced four regression classes at once:
-  numeric mismatch, garden-path sentences, degraded term binding, and verbatim
-  cross-chapter repetition created by sentence splitting.
+  When simplifying prose, recheck logical dependencies, numbers, term references and repetition introduced by splitting sentences.
 - Standing verification paths (add or drop by paper genre): summary-layer flattening
   sweep (chapter lead-ins, concluding sentences, etc. vs. the body they summarize;
   look for branches flattened into a single path and premises silently dropped);
@@ -181,8 +174,7 @@ do not invent a commit or initialize a repository just to satisfy these examples
   after the edit, sweep **the family the edit itself just created**.
 - **A "to-fix list" from upstream is not a decision basis** (the list form of §2): the
   executor must re-sweep the whole range **by the decision rule**; the list only narrows
-  the range and never decides. In one measured case a 7-item list missed 4 same-family
-  instances, recovered by the executor's rule-based re-sweep.
+  the range and never decides. Check for unlisted occurrences that match the same rule.
 - **A root cause that reappears in a new form each round is not an exhaustible
   word-form family; it is a check dimension.** "Resolved" in the ledger can only be read
   as "resolved within the dimension swept this round", and the dimension must be named.
@@ -390,13 +382,7 @@ for applying those nodes, not a second mandatory schedule.
 - **Revision agents touching the same file must be dispatched serially**: if parallelism
   is genuinely needed, enumerate a **file-occupancy list** per agent before dispatch and
   confirm zero intersection, with the list written into the dispatch instructions rather
-  than checked afterwards. One measured case where two revision agents edited the same
-  file concurrently survived only because Edit matches exact strings and they happened to
-  hit different paragraphs (**luck, not design**): with one overlapping line the later
-  Edit either fails to match or silently swallows the earlier change, and **a successful
-  Edit never reveals that it wrote onto an already-modified baseline**. The
-  after-the-fact diff cannot show it either, since the final text is self-consistent and
-  what is lost is the intermediate version.
+  than checked afterwards. Compare the baseline before each write. A consistent final diff can hide an overwritten intermediate edit.
 - **Tiered agent reuse**: reconciliation, gate and record-checking work may reuse a warm
   agent via SendMessage; blind review and evaluation must be opened fresh, because
   accumulated familiarity kills first-read independence.
@@ -416,15 +402,7 @@ An ordinary suspended task can resume when its inputs and premises remain valid.
 
 - **Rewrite dependency check**: when a replacement changes a term, binding, claim or shared expression, locate its affected uses and check for stale references, duplicate attribution or forward-comprehension failures. A local cosmetic word change does not automatically trigger a whole-paper search for both forms. This is the actual mechanism behind "independently optimized chapters
   drift apart".
-- **Intra-sentence seam gate** (the in-sentence dual of the rewrite seam gate): when
-  rewriting **part** of a sentence, the rest of the same sentence must be re-checked. The
-  half that was fixed creates the illusion that the sentence has been reviewed, and the
-  unexamined half thereby gets an exemption: the diff marks the whole sentence
-  "changed", the re-checker reads the fixed half, and naturally never suspects the other
-  half of the same line. The rewrite seam gate looks for stale bindings across sentences
-  and chapters; this one looks at **the part of the same sentence that was not
-  replaced**. One measured unit error survived exactly this way, through a rewrite of the
-  first half of its own sentence.
+- **Check the entire edited sentence.** A change to one clause can leave an incompatible unit, qualifier or reference in another clause.
 - **Deletion search**: locate the symbols, introductory promises and dependent references carried by the proposed deletion. Counts identify candidates, not whether a duty is unique or dispensable. Read the semantic dependency and identify its replacement. Where repository history exists, inspect relevant prior decisions rather than treating either a historical deletion or a historical retention as permanent authority.
 - **Cross-line double check**: when the source file is hard-wrapped, a phrase grep misses
   occurrences that span lines. **The hard requirement is that the cross-line double check
