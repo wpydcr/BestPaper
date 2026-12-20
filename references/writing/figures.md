@@ -253,11 +253,11 @@ may carry both compatible duties.
 
 ### 3.6 Table layout and typesetting
 
-**Comparison tables follow the award-paper form** (e.g. functionality-comparison tables): one row per compared object, one column per attribute, cells hold a short word, a number or a symbol. Put examples and sources as citations after the row label, not in a prose row. Do not use full-width bold question rows, bold answers, or cells that wrap to four lines.
+**Comparison tables.** Choose rows and columns around the comparison readers need to make. Use concise entries and place sources next to the claims they support. Keep qualifications visible where shortening a cell would change its meaning.
 
-**Binary cells use colored icons**: green check and red cross (`pifont` `\ding{51}`/`\ding{55}` with `xcolor`). Phrase every icon column so that a check means the desirable property; otherwise a green check marks a defect. A conditional value takes the icon plus a footnote marker.
+**Binary cells.** Use labels or distinct symbols with a clear legend. If using color, ensure the distinction survives grayscale. Show conditional, unknown and unreported values separately when relevant.
 
-**Rows with multi-line cells get zebra shading** so row boundaries are visible (`\usepackage[table]{xcolor}`, `\rowcolors{2}{white}{<light gray>}`). Known traps:
+**Optional row shading.** If alternating bands help readers follow long rows, check the rendered result. For LaTeX tables using `xcolor` and `\rowcolors`, check these common issues.
 - `\addlinespace` between shaded rows breaks the bands; remove it.
 - A nested `tabular` used for a stacked header inherits the row colors; use `\shortstack`.
 - `@{}` at the column-spec edges makes the shading overhang the rules; drop `@{}` and take the width back from the `p` columns.
