@@ -24,7 +24,7 @@ python "<skill-directory>/scripts/reminder.py" arm --session-id '实际会话ID'
 python "<skill-directory>/scripts/reminder.py" disarm --session-id '实际会话ID' --cwd '实际绝对项目目录'
 ```
 
-需要Python 3。hook默认使用PATH中的python；环境仅提供python3时调整command。本地可用核实的解释器路径，但个人路径不提交共享配置。`${CLAUDE_SESSION_ID}`若仍是占位字符串就不是真实ID；不得拿它arm。
+需要Python 3。Claude Code 的提醒脚本位于用户配置目录下的 `skills/BestPaper/scripts/reminder.py`。优先使用 `CLAUDE_CONFIG_DIR`，未设置时使用用户主目录下的 `.claude`。自定义安装位置时同步调整本地 hook。hook默认使用PATH中的python；环境仅提供python3时调整command。本地可用核实的解释器路径，但个人路径不提交共享配置。`${CLAUDE_SESSION_ID}`若仍是占位字符串就不是真实ID；不得拿它arm。
 
 新安装可能需重新正式调用技能或在新会话注册；没有实际注册与arm回执就不报启用。管理策略拒绝或脚本失败时报告限制，不修改安全策略绕过。停用逐文件处理；坏状态不阻止其他可验证状态停用。检查标准错误与实际状态，退出码0不证明全停用；“停用未全部确认”须报告具体缺口，不覆盖坏状态或重新授权。
 
